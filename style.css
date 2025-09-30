@@ -37,9 +37,11 @@
     }
 
     .logo {
-      font-weight: 700;
-      color: var(--accent);
-      font-size: 20px
+      padding: 10px;
+      display: inline-block;
+    }
+    .logo svg {
+      height: 40px; /* ปรับขนาดโลโก้ */
     }
 
     .search {

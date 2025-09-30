@@ -1,6 +1,6 @@
 const PRODUCTS = [
       { id: 'D001', name: 'เสื้อมินิเดรสสีส้มอ่อน', price: 250, color: 'orange', size: ['S', 'M', 'L'], img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlcTltqi1iO92Mz1PJwXrQZvlj_9y5mAqpOa0A3-vE5zlttUYfwlSHOMn3g61-7yZJ8tM&usqp=CAU' },
-      { id: 'D002', name: 'เดรสสีฟ้าอ่อน', price: 20, color: 'blue', size: ['S', 'M', 'L', 'XL'], img: 'https://filebroker-cdn.lazada.co.th/kf/S4c8ee80a954d4c54ac34c8839aa41d1cG.jpg' },
+      { id: 'D002', name: 'เดรสสีฟ้าอ่อน', price: 200, color: 'blue', size: ['S', 'M', 'L', 'XL'], img: 'https://filebroker-cdn.lazada.co.th/kf/S4c8ee80a954d4c54ac34c8839aa41d1cG.jpg' },
       { id: 'D003', name: 'เสื้อเดรสสีดำ', price: 200, color: 'black', size: ['S', 'M', 'xL'], img: 'https://filebroker-cdn.lazada.co.th/kf/S92ae9bc074fe46faae15de2d05cf68880.jpg' },
       { id: 'D004', name: 'เสื้อเดรสสีเขียวขี้ม้า', price: 200, color: 'green', size: ['S', 'M', 'L', 'xL'], img: 'https://d29c1z66frfv6c.cloudfront.net/pub/media/catalog/product/medium/c5602c1d8e845bdeae9fed1e2aec29e7be5ac36d_xxl-1.jpg' },
       { id: 'D005', name: 'เสื้อเดรสสีขาว', price: 199, color: 'White', size: ['S', 'M', 'xL'], img: 'https://filebroker-cdn.lazada.co.th/kf/S6bc47f925bbc456da7c468df6ce231e7E.jpg' },
