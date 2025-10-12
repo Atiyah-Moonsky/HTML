@@ -1,167 +1,168 @@
 :root {
-      --accent: #6b5b95;
-      --muted: #656565;
-      --bg: #f7f7fb;
-      --card: #ffffff;
-      font-family: 'Prompt', 'Segoe UI', Roboto, sans-serif;
-    }
+      --accent: #6b5b95;      /* สีหลักของธีม (ใช้กับปุ่ม, ราคาสินค้า) */
+      --muted: #656565;       /* สีตัวอักษรรอง/เบลอ เช่น คำอธิบาย */
+      --bg: #f7f7fb;          /* สีพื้นหลังของหน้าเว็บ */
+      --card: #ffffff;        /* สีพื้นหลังของการ์ด/กล่องเนื้อหา */
+      font-family: 'Prompt', 'Segoe UI', Roboto, sans-serif; /* ฟอนต์หลักของเว็บ */
+}
 
-    * {
+/* กำหนด box-sizing ให้ทุก element เป็น border-box */
+* {
       box-sizing: border-box
-    }
+}
 
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: #222
-    }
+body {
+      margin: 0;                  /* ลบ margin ของ body */
+      background: var(--bg);      /* ตั้งสีพื้นหลังตามตัวแปร */
+      color: #222                 /* สีตัวอักษรหลัก */
+}
 
-    header {
-      background: var(--card);
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: 0 4px 14px rgba(20, 20, 20, 0.06)
-    }
+/* Header */
+header {
+      background: var(--card);      /* สีพื้นหลังของ header */
+      position: sticky;             /* ให้ติดอยู่ด้านบนเมื่อเลื่อนหน้า */
+      top: 0;                       
+      z-index: 40;                  /* ให้อยู่เหนือ element อื่น */
+      box-shadow: 0 4px 14px rgba(20, 20, 20, 0.06) /* เงา header */
+}
 
-    .container {
+/* Container กำหนดความกว้างกลางหน้า */
+.container {
       max-width: 1100px;
-      margin: 0 auto;
+      margin: 0 auto;     /* จัดให้อยู่กึ่งกลาง */
       padding: 20px
-    }
+}
 
-    .nav {
-      display: flex;
+/* Navigation */
+.nav {
+      display: flex;      /* จัดเป็นแนวนอน */
       align-items: center;
-      gap: 16px
-    }
+      gap: 16px          /* ระยะห่างระหว่าง element */
+}
 
-    .logo {
+/* Logo */
+.logo {
       padding: 10px;
       display: inline-block;
-    }
-    .logo svg {
-      height: 40px; /* ปรับขนาดโลโก้ */
-    }
+}
+.logo svg {
+      height: 40px; /* ขนาดโลโก้ */
+}
 
-    .search {
-      flex: 1
-    }
-
-    .search input {
+/* Search bar */
+.search {
+      flex: 1    /* ขยายให้เต็มพื้นที่เหลือ */
+}
+.search input {
       width: 100%;
       padding: 10px 12px;
       border-radius: 8px;
       border: 1px solid #e6e6e9
-    }
+}
 
-    .nav-actions {
+/* ปุ่มและ action ต่าง ๆ ใน nav */
+.nav-actions {
       display: flex;
       gap: 12px;
       align-items: center
-    }
-
-    .btn {
+}
+.btn {
       background: var(--accent);
       color: white;
       padding: 8px 12px;
       border-radius: 8px;
       border: none;
       cursor: pointer
-    }
-
-    .ghost {
+}
+.ghost {
       background: transparent;
       border: 1px solid #ddd;
       padding: 8px 12px;
       border-radius: 8px
-    }
+}
 
-    main {
+/* เนื้อหาหลัก */
+main {
       padding: 28px 0
-    }
+}
 
-    .hero {
+/* Hero section */
+.hero {
       display: flex;
       gap: 20px;
       align-items: center;
-      background: linear-gradient(90deg, #fff 0%, #fff 70%);
+      background: linear-gradient(90deg, #fff 0%, #fff 70%); /* พื้นหลังแบบ gradient */
       padding: 24px;
       border-radius: 12px;
       margin-bottom: 20px
-    }
-
-    .hero-left {
+}
+.hero-left {
       flex: 1
-    }
-
-    .hero h1 {
+}
+.hero h1 {
       margin: 0;
       font-size: 28px
-    }
-
-    .hero p {
+}
+.hero p {
       color: var(--muted);
       margin-top: 8px
-    }
-
-    .hero-right {
+}
+.hero-right {
       width: 260px
-    }
+}
 
-    .row {
+/* Row layout สำหรับ grid + filters */
+.row {
       display: flex;
       gap: 20px
-    }
+}
 
-    .filters {
+/* Filters sidebar */
+.filters {
       width: 220px;
       background: var(--card);
       padding: 16px;
       border-radius: 12px;
       box-shadow: 0 6px 18px rgba(31, 31, 31, 0.04);
       height: max-content
-    }
-
-    .filters h3 {
+}
+.filters h3 {
       margin: 0 0 12px 0
-    }
-
-    .filters label {
+}
+.filters label {
       display: flex;
       flex-direction: column;
       margin-bottom: 10px;
       font-size: 14px
-    }
-
-    .filters select,
-    .filters input {
+}
+.filters select,
+.filters input {
       padding: 6px 8px;
       border-radius: 6px;
       border: 1px solid #ddd;
       margin-top: 4px
-    }
+}
 
-    .grid {
+/* Grid ของสินค้า */
+.grid {
       flex: 1
-    }
-
-    .products {
+}
+.products {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); /* responsive grid */
       gap: 18px
-    }
+}
 
-    .card {
+/* การ์ดสินค้า */
+.card {
       background: var(--card);
       border-radius: 12px;
       padding: 12px;
       box-shadow: 0 6px 18px rgba(31, 31, 31, 0.04);
       display: flex;
       flex-direction: column
-    }
-
-    .thumb {
+}
+.thumb {
       height: 220px;
       border-radius: 10px;
       overflow: hidden;
@@ -169,46 +170,44 @@
       display: flex;
       align-items: center;
       justify-content: center
-    }
-
-    .thumb img {
+}
+.thumb img {
       max-width: 100%;
       max-height: 100%;
       display: block
-    }
-
-    .title {
+}
+.title {
       font-weight: 600;
       margin-top: 10px
-    }
-
-    .price {
+}
+.price {
       margin-top: 6px;
       color: var(--accent);
       font-weight: 700
-    }
-
-    .meta {
+}
+.meta {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-top: auto
-    }
+}
 
-    .cart-drawer {
+/* ปุ่มตะกร้าลอย */
+.cart-drawer {
       position: fixed;
       right: 20px;
       bottom: 20px;
       background: var(--accent);
       color: white;
       padding: 12px 14px;
-      border-radius: 999px;
+      border-radius: 999px; /* ทำเป็นวงกลม */
       cursor: pointer;
       box-shadow: 0 10px 30px rgba(107, 91, 149, 0.25);
       z-index: 50
-    }
+}
 
-    .cart-panel {
+/* Panel ตะกร้า */
+.cart-panel {
       position: fixed;
       right: 0;
       top: 0;
@@ -216,57 +215,56 @@
       width: 360px;
       background: linear-gradient(180deg, var(--card), #fff);
       box-shadow: -20px 0 40px rgba(0, 0, 0, 0.06);
-      transform: translateX(100%);
+      transform: translateX(100%); /* ซ่อน panel ตอนเริ่ม */
       transition: transform .28s ease;
       z-index: 60;
       padding: 18px;
       overflow: auto
-    }
+}
+.cart-panel.open {
+      transform: translateX(0) /* เปิด panel */
+}
 
-    .cart-panel.open {
-      transform: translateX(0)
-    }
-
-    .cart-item {
+/* ไอเท็มในตะกร้า */
+.cart-item {
       display: flex;
       gap: 12px;
       padding: 10px 0;
       border-bottom: 1px solid #eee
-    }
-
-    .cart-item img {
+}
+.cart-item img {
       width: 64px;
       height: 64px;
       object-fit: cover;
       border-radius: 8px
-    }
-
-    .qty {
+}
+.qty {
       display: flex;
       gap: 8px;
       align-items: center
-    }
+}
 
-    footer {
+/* Footer */
+footer {
       padding: 24px 0;
       color: var(--muted)
-    }
+}
 
-    .modal {
-      display: none;
+/* Modal */
+.modal {
+      display: none;              /* ซ่อน modal เริ่มต้น */
       position: fixed;
       left: 0;
       top: 0;
       width: 100%;
       height: 100%;
-      background: rgba(0, 0, 0, 0.4);
+      background: rgba(0, 0, 0, 0.4); /* overlay สีดำโปร่งแสง */
       align-items: center;
       justify-content: center;
       z-index: 1000;
       pointer-events: all;
-    }
-
-    .modal-content {
+}
+.modal-content {
       background: var(--card);
       padding: 20px;
       border-radius: 12px;
@@ -275,26 +273,54 @@
       display: flex;
       flex-direction: column;
       gap: 10px;
-    }
-/**/
-    @media(max-width:900px) {
-      .row {
-        flex-direction: column
-      }
+}
 
-      .filters {
-        width: 100%
-      }
+/* มือถือเล็ก (เช่น iPhone 5, 6) */
+@media (max-width: 480px) {
+  .row {
+    flex-direction: column;
+  }
+  .filters, .hero-right, .cart-panel {
+    width: 100%;
+  }
+  .hero h1 {
+    font-size: 22px;
+  }
+}
 
-      .hero {
-        flex-direction: column
-      }
+/* มือถือใหญ่ / แท็บเล็ต (เช่น iPhone Plus, iPad) */
+@media (max-width: 768px) {
+  .row {
+    flex-direction: column;
+  }
+  .filters, .hero-right, .cart-panel {
+    width: 100%;
+  }
+  .hero h1 {
+    font-size: 24px;
+  }
+}
 
-      .hero-right {
-        width: 100%
-      }
+/* แท็บเล็ตขนาดใหญ่ / โน้ตบุ๊กเล็ก */
+@media (max-width: 1024px) {
+  .row {
+    flex-direction: row; /* แท็บเล็ตแนวนอนยังแสดง side-by-side */
+    gap: 16px;
+  }
+  .filters {
+    width: 180px;
+  }
+  .hero-right {
+    width: 220px;
+  }
+}
 
-      .cart-panel {
-        width: 100%;
-      }
-    }
+/* โน้ตบุ๊ก / จอทั่วไป */
+@media (max-width: 1440px) {
+  .filters {
+    width: 200px;
+  }
+  .hero-right {
+    width: 240px;
+  }
+}
