@@ -32,7 +32,11 @@
       <div class="nav-actions">
         <button class="ghost" id="filterToggle">ตัวกรอง</button>
         <button class="btn" id="openCartBtn">ตะกร้าสินค้า <span id="cartCount">0</span>)</button>
-        <button class="btn" id="loginBtn">ล็อกอิน/สมัครสมาชิก</button>
+        {% if user.is_authenticated %}
+         <a class="btn" href="{% url 'logout' %}">ออกจากระบบ</a>
+          {% else %}
+         <a class="btn" href="{% url 'login' %}">ล็อกอิน</a>
+          {% endif %}
       </div>
     </div>
   </header>

@@ -1,6 +1,51 @@
-from django.shortcuts import render
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render, redirect
+from django.contrib.auth import login, logout
+from django.contrib.auth.forms import AuthenticationForm
+from .forms import RegisterForm
+
+
 
 def home(request):
     return render(request, 'shop/index.html')
 
-# Create your views here.
+
+def register(request):
+    if request.method == 'POST':
+        form = RegisterForm(request.POST)
+
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = RegisterForm()
+
+    return render(request, 'shop/register.html', {'form': form})
+
+
+def login_view(request):
+    if request.method == 'POST':
+        form = AuthenticationForm(request, data=request.POST)
+
+        if form.is_valid():
+            user = form.get_user()
+            login(request, user)
+
+            next_page = request.GET.get('next')
+            if next_page:
+                return redirect(next_page)
+
+            return redirect('home')
+
+    else:
+        form = AuthenticationForm()
+
+    return render(request, 'shop/login.html', {'form': form})
+def logout_view(request):
+    logout(request)
+    return redirect('home')
+
+
+@login_required
+def profile(request):
+    return render(request, 'shop/profile.html')
