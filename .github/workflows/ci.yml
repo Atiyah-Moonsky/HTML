@@ -1,12 +1,31 @@
 name: Testing
-on: push
+
+on:
+  push:
+    branches:
+      - main
 
 jobs:
-test_project:
-  runs_on: ubuutu-latest
-  steps:
-    - user: actions/checkout@v2
-    - name: Run Cjango unit tests
-      run: |
-        pip3 install --user django
-        python3 manage.py test
+  test_project:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: Dressy
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Django
+        run: |
+          python -m pip install --upgrade pip
+          pip install django
+
+      - name: Run Django unit tests
+        run: python manage.py test
