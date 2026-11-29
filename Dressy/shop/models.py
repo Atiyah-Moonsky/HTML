@@ -1,13 +1,33 @@
-from django.db import models
+from django.test import TestCase
+from .models import Product
 
 
-class Product(models.Model):
-    name = models.CharField(max_length=200)
-    price = models.DecimalField(max_digits=10, decimal_places=2)
-    description = models.TextField()
-    category = models.CharField(max_length=100)
-    stock = models.IntegerField(default=0)
+class ProductModelTest(TestCase):
 
-    def __str__(self):
-        return self.name
-# Create your models here.
+    def setUp(self):
+        self.product = Product.objects.create(
+            name="Floral Dress",
+            price=590.00,
+            description="Beautiful floral dress",
+            category="Dress",
+            stock=10
+        )
+
+    def test_product_creation(self):
+        self.assertEqual(self.product.name, "Floral Dress")
+        self.assertEqual(self.product.price, 590.00)
+        self.assertEqual(self.product.category, "Dress")
+        self.assertEqual(self.product.stock, 10)
+
+    def test_product_str(self):
+        self.assertEqual(str(self.product), "Floral Dress")
+
+    def test_product_default_stock(self):
+        product = Product.objects.create(
+            name="Black Dress",
+            price=890.00,
+            description="Elegant black dress",
+            category="Dress"
+        )
+
+        self.assertEqual(product.stock, 0)

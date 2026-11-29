@@ -1,0 +1,12 @@
+name: Testing
+on: push
+
+jobs:
+test_project:
+  runs_on: ubuutu-latest
+  steps:
+    - user: actions/checkout@v2
+    - name: Run Cjango unit tests
+      run: |
+        pip3 install --user django
+        python3 manage.py test
